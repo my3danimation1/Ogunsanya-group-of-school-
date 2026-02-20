@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OGUNSANYA Group of Schools | Ultra-Luxury Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --midnight: #050C1A;
+            --gold: #D4AF37;
+            --cream: #FDFBF7;
+            --white: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--cream); color: var(--midnight); overflow-x: hidden; line-height: 1.6; }
+
+        /* --- Navigation --- */
+        header {
+            background: rgba(5, 12, 26, 0.98);
+            padding: 1rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo h1 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.6rem; letter-spacing: 1px; }
+        .logo p { font-style: italic; color: var(--white); font-size: 0.75rem; opacity: 0.9; }
+
+        nav ul { display: flex; list-style: none; gap: 2.5rem; }
+        nav a { text-decoration: none; color: var(--white); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; transition: var(--transition); }
+        nav a:hover { color: var(--gold); }
+
+        .enroll-trigger { background: none; border: none; color: var(--gold); font-size: 1.3rem; cursor: pointer; position: relative; }
+        #enroll-count { position: absolute; top: -8px; right: -12px; background: var(--white); color: var(--midnight); font-size: 0.7rem; height: 18px; width: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        /* --- Hero --- */
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: white; overflow: hidden; }
+        .hero-slideshow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .slide { position: absolute; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease-in-out; transform: scale(1.1); }
+        .slide.active { opacity: 1; transform: scale(1); transition: transform 8s linear, opacity 2s ease-in-out; }
+
+        .hero-content { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); padding: 3rem; border: 1px solid var(--gold); }
+        .hero h2 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 1rem; }
+        .cta-btn { background: var(--gold); color: var(--midnight); padding: 1.2rem 3.5rem; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: inline-block; transition: var(--transition); border: none; cursor: pointer; }
+        .cta-btn:hover { background: var(--white); transform: translateY(-5px); }
+
+        /* --- Sections --- */
+        .section-padding { padding: 8rem 8%; }
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 4rem; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 3px; background: var(--gold); margin: 15px auto; }
+
+        /* --- Academic Cards --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+        .gallery-card { background: var(--white); box-shadow: 0 15px 45px rgba(0,0,0,0.05); transition: var(--transition); opacity: 0; transform: translateY(40px); }
+        .gallery-card.reveal { opacity: 1; transform: translateY(0); }
+        .gallery-card:hover { transform: translateY(-15px); }
+
+        .img-wrapper { width: 100%; height: 300px; overflow: hidden; position: relative; }
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-card:hover .gallery-img { transform: scale(1.1); }
+        
+        .gallery-info { padding: 2.2rem; text-align: center; }
+        .gallery-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.8rem; }
+        .session-tag { color: var(--gold); font-weight: 600; font-size: 0.9rem; letter-spacing: 1px; display: block; margin-bottom: 1rem; }
+
+        /* --- Sidebar --- */
+        #apply-sidebar { position: fixed; right: -100%; top: 0; width: 400px; height: 100vh; background: var(--white); z-index: 1100; box-shadow: -10px 0 50px rgba(0,0,0,0.1); transition: 0.5s; padding: 2.5rem; display: flex; flex-direction: column; }
+        #apply-sidebar.open { right: 0; }
+        .apply-item { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0; border-bottom: 1px solid #eee; }
+
+        /* --- Calendar Table --- */
+        .calendar-table { width: 100%; border-collapse: collapse; margin-top: 2rem; background: var(--white); }
+        .calendar-table th { background: var(--midnight); color: var(--gold); padding: 1.2rem; text-align: left; }
+        .calendar-table td { padding: 1.2rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+
+        /* --- Contact --- */
+        .contact-box { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; background: var(--white); padding: 4rem; border: 1px solid #eee; }
+        .status-tag { display: inline-block; padding: 5px 15px; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 1rem; border-radius: 20px; }
+        .open-tag { background: #f0fdf4; color: #166534; }
+        .closed-tag { background: #fef2f2; color: #991b1b; }
+
+        /* --- Footer --- */
+        footer { background: var(--midnight); color: var(--white); padding: 4rem 8%; text-align: center; border-top: 3px solid var(--gold); }
+
+        .whatsapp-link { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; text-decoration: none; z-index: 1000; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: 0.3s; }
+        .whatsapp-link:hover { transform: scale(1.1) rotate(10deg); }
+
+        @media (max-width: 768px) { .contact-box { grid-template-columns: 1fr; } #apply-sidebar { width: 100%; } .hero h2 { font-size: 2.5rem; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>OGUNSANYA</h1>
+            <p>Knowledge & Integrity in Leadership</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#academics">Academics</a></li>
+                <li><a href="#calendar">Calendar</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="enroll-trigger" onclick="toggleApply()">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span id="enroll-count">0</span>
+        </button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-slideshow">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070&auto=format&fit=crop')"></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2070&auto=format&fit=crop')"></div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=2070&auto=format&fit=crop')"></div>
+        </div>
+        <div class="hero-content">
+            <p style="letter-spacing: 6px; text-transform: uppercase; margin-bottom: 1rem;">EST. 2010 • LAGOS, NIGERIA</p>
+            <h2>Molding Tomorrow's Leaders</h2>
+            <br>
+            <a href="#academics" class="cta-btn">Explore Campus</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="academics">
+        <h2 class="section-title">Our Departments</h2>
+        <div class="gallery-grid" id="academic-list"></div>
+    </section>
+
+    <section class="section-padding" id="calendar" style="background: #F4F1EE;">
+        <h2 class="section-title">Academic Session 2025/26</h2>
+        <div style="max-width: 900px; margin: 0 auto; overflow-x: auto;">
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>Term</th>
+                        <th>Resumption Date</th>
+                        <th>Vacation Date</th>
+                        <th>Key Events</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1st Term</strong></td>
+                        <td>Sept 15, 2025</td>
+                        <td>Dec 19, 2025</td>
+                        <td>Orientation & Cultural Day</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2nd Term</strong></td>
+                        <td>Jan 12, 2026</td>
+                        <td>April 10, 2026</td>
+                        <td>Inter-House Sports Meet</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3rd Term</strong></td>
+                        <td>April 27, 2026</td>
+                        <td>July 24, 2026</td>
+                        <td>Valedictory & Prize Giving</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div id="apply-sidebar">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5rem;">
+            <h3 style="font-family:'Playfair Display'; font-size:1.8rem;">Admissions</h3>
+            <button onclick="toggleApply()" style="background:none; border:none; font-size:1.8rem; cursor:pointer;">×</button>
+        </div>
+        <div id="apply-items-container" style="flex-grow:1; overflow-y:auto;"></div>
+        <div style="border-top: 1px solid #ddd; padding-top: 2rem;">
+            <button class="cta-btn" style="width:100%;" onclick="submitInterest()">Submit Application</button>
+        </div>
+    </div>
+
+    <section class="section-padding" id="contact">
+        <div class="contact-box">
+            <div>
+                <div id="school-status" class="status-tag"></div>
+                <h2 style="font-family:'Playfair Display'; font-size:2.5rem; margin-bottom:1.5rem;">School Concierge</h2>
+                <p><strong>Campus:</strong> Victoria Island Annex, Lagos</p>
+                <p><strong>Hotline:</strong> +234 814 654 9628</p>
+                <br>
+                <div style="height: 250px; width: 100%; background: #eee; border: 1px solid var(--gold);">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126846.60256877073!2d3.33614975!3d6.4530582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae68280c1%3A0xdc9e87a367c3d9cb!2sLagos!5e0!3m2!1sen!2sng!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Inquiry sent! Our registrar will contact you shortly.');">
+                <input type="text" placeholder="Guardian Full Name" required style="width:100%; padding:1rem; margin-bottom:1rem; border:1px solid #ddd;">
+                <input type="email" placeholder="Official Email Address" required style="width:100%; padding:1rem; margin-bottom:1rem; border:1px solid #ddd;">
+                <select style="width:100%; padding:1rem; margin-bottom:1rem; border:1px solid #ddd; background:white;">
+                    <option>Enquiry Type</option>
+                    <option>Admissions</option>
+                    <option>School Tour</option>
+                    <option>Job Application</option>
+                </select>
+                <textarea placeholder="Tell us about your ward's needs..." rows="5" required style="width:100%; padding:1rem; margin-bottom:1rem; border:1px solid #ddd;"></textarea>
+                <button type="submit" class="cta-btn" style="width:100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="font-family:'Playfair Display'; color:var(--gold); margin-bottom: 1rem;">OGUNSANYA</h2>
+        <p>© 2026 OGUNSANYA Group of Schools. Registered Private Institution, Nigeria.</p>
+    </footer>
+
+    <a href="https://wa.me/2348146549628?text=Hello%20Ogunsanya%20Group%20of%20Schools,%20I%20would%20like%20to%20make%20an%20enquiry." class="whatsapp-link" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ACADEMIC DATA (NIGERIAN STUDENT IMAGES)
+        const courses = [
+            { id: 1, name: "Early Years Foundation", tag: "Nursery & Pre-School", img: "https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=800", desc: "A nurturing environment for our youngest scholars." },
+            { id: 2, name: "Primary Excellence", tag: "Grade 1 - 6", img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800", desc: "Focused on core literacy, numeracy, and character." },
+            { id: 3, name: "Secondary College", tag: "JSS1 - SSS3", img: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800", desc: "WASSCE & IGCSE preparation with global standards." },
+            { id: 4, name: "STEM & Robotics", tag: "Enrichment", img: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800", desc: "Preparing students for the technical future." }
+        ];
+
+        const academicList = document.getElementById('academic-list');
+        courses.forEach(c => {
+            academicList.innerHTML += `
+                <div class="gallery-card">
+                    <div class="img-wrapper">
+                        <img src="${c.img}" alt="${c.name}" class="gallery-img">
+                    </div>
+                    <div class="gallery-info">
+                        <span class="session-tag">${c.tag}</span>
+                        <h3>${c.name}</h3>
+                        <p style="font-size:0.85rem; color:#666; margin-bottom:1.5rem;">${c.desc}</p>
+                        <button class="cta-btn" style="padding:0.8rem 1.5rem; font-size:0.7rem;" onclick="addToEnroll(${c.id})">Select for Interest</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Slideshow Logic
+        let cur = 0; const slides = document.querySelectorAll('.slide');
+        setInterval(() => { slides[cur].classList.remove('active'); cur = (cur+1)%slides.length; slides[cur].classList.add('active'); }, 5000);
+
+        // Scroll Reveal Logic
+        const obs = new IntersectionObserver((es) => { es.forEach(e => { if(e.isIntersecting) e.target.classList.add('reveal'); }); }, {threshold: 0.1});
+        document.querySelectorAll('.gallery-card').forEach(c => obs.observe(c));
+
+        // Admission "Basket" Logic
+        let selection = [];
+        function toggleApply() { document.getElementById('apply-sidebar').classList.toggle('open'); }
+        function addToEnroll(id) {
+            const c = courses.find(x => x.id === id);
+            if(!selection.find(x => x.id === id)) {
+                selection.push(c);
+                updateUI();
+                if(!document.getElementById('apply-sidebar').classList.contains('open')) toggleApply();
+            } else { alert("Already in your selection."); }
+        }
+        function updateUI() {
+            const container = document.getElementById('apply-items-container');
+            const countEl = document.getElementById('enroll-count');
+            container.innerHTML = "";
+            selection.forEach(i => {
+                container.innerHTML += `<div class="apply-item"><div><strong>${i.name}</strong><br>${i.tag}</div><button onclick="rem(${i.id})" style="border:none; color:red; cursor:pointer; background:none; font-weight:bold;">×</button></div>`;
+            });
+            countEl.innerText = selection.length;
+        }
+        function rem(id) { selection = selection.filter(x => x.id !== id); updateUI(); }
+        function submitInterest() { if(selection.length > 0) alert("Redirecting to Admissions Portal..."); else alert("Please select a department."); }
+
+        // School Hours Status
+        const h = new Date().getHours();
+        const sTag = document.getElementById('school-status');
+        if(h >= 7 && h < 16) { sTag.innerText = "● Campus Open"; sTag.className = "status-tag open-tag"; }
+        else { sTag.innerText = "● Campus Closed"; sTag.className = "status-tag closed-tag"; }
+    </script>
+</body>
+</html>
